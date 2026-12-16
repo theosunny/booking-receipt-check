@@ -1,0 +1,5 @@
+request_id,event_id,start,status
+R01,E01,2026-12-10T14:00:00Z,confirmed
+R03,E02,2026-12-10T16:00:00Z,confirmed
+R03,E03,2026-12-10T16:30:00Z,confirmed
+R04,E04,2026-12-10T18:00:00Z,confirmed
