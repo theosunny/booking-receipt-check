@@ -2,9 +2,31 @@
 
 A voice agent said “booked”. Did the calendar actually get **one** appointment at the promised time?
 
-Check a Vapi, Retell or n8n booking flow locally with an Agent Skill, a Python command or a read-only MCP tool. No calendar credentials, third-party packages or live calls are required. Bring an independent calendar snapshot. A tool's own success response cannot confirm what was saved.
+[**Check one appointment**](https://booking-receipt-check.valid-seal-1251.chatgpt.site/?mode=one) · [**Check a batch**](https://booking-receipt-check.valid-seal-1251.chatgpt.site/?mode=many) · [**Download the offline app**](https://github.com/theosunny/booking-receipt-check/releases/download/v1.2.0/booking-offline.html)
 
-[Try the browser checker](https://booking-receipt-check.valid-seal-1251.chatgpt.site/) · [Download the bundle](https://github.com/theosunny/booking-receipt-check/releases/latest) · [Read the skill](SKILL.md)
+Open the web app or double-click the downloaded HTML file. No account, terminal, setup or calendar access required. The checker works in English and Chinese.
+
+1. Enter the time your receptionist promised and the times you actually found. For a batch, paste two tables with a shared booking ID.
+2. Review missing, duplicate or wrong-time entries. If records are incomplete, leave the coverage box unchecked.
+3. Open the summary report and save it as a PDF. It leaves out booking IDs and appointment times. Keep the separate detailed export private.
+
+[查看中文示例](https://booking-receipt-check.valid-seal-1251.chatgpt.site/?lang=zh) · [核对一笔预约](https://booking-receipt-check.valid-seal-1251.chatgpt.site/?mode=one&lang=zh) · [如何核对](https://booking-receipt-check.valid-seal-1251.chatgpt.site/guide.html?lang=zh)
+
+### Example
+
+| Request | Promised UTC | Confirmed in calendar | Result |
+| --- | --- | --- | --- |
+| R01 | 14:00 | 14:00 | MATCH |
+| R02 | 15:00 | None | MISSING |
+| R03 | 16:00 | 16:00 and 16:30 | DUPLICATE |
+| R04 | 17:00 | 18:00 | WRONG_TIME |
+
+### For agents and developers
+
+Test a Vapi, Retell or n8n booking flow with the [Agent Skill](SKILL.md), a local MCP tool or a Python command. Use an independent calendar snapshot. The original booking tool’s success message cannot confirm what was saved.
+
+<details>
+<summary>Developer instructions, local tools and tests</summary>
 
 ## Run the fictional regression test
 
@@ -13,13 +35,6 @@ With Python 3.9+ from this directory, run
 ```sh
 python3 -B scripts/check.py examples/promises.csv examples/calendar.csv --complete
 ```
-
-| Request | Promised UTC | Confirmed in calendar | Result |
-| --- | --- | --- | --- |
-| R01 | 14:00 | 14:00 | MATCH |
-| R02 | 15:00 | None | MISSING |
-| R03 | 16:00 | 16:00 and 16:30 | DUPLICATE |
-| R04 | 17:00 | 18:00 | WRONG_TIME |
 
 The demo returns **exit 1** because three cases need review. Exit 0 indicates all cases matched, exit 2 indicates invalid input. A missing event could also mean a later cancellation. Review the evidence before taking any action.
 
@@ -67,6 +82,8 @@ Two confirmed event IDs at one instant yield DUPLICATE. Pass CSV text, up to 256
 - Without linked IDs, use [the isolated test](SKILL.md#one-test-without-shared-ids) on two complete Google Calendar events.list snapshots of an initially empty sandbox with a single test case. Never use that mode on a shared or production calendar.
 
 Run the offline checks with `python3 -B -m unittest discover -s tests`. The project does not place bookings or connect to your provider.
+
+</details>
 
 ## Delivering to multiple clients?
 
