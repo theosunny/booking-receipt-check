@@ -1,6 +1,22 @@
 # Booking Receipt Check
 
-A voice agent said “booked”. Did the calendar actually get **one** appointment at the promised time?
+Did your AI receptionist say “booked” before the calendar responded?
+
+[**Review test calls in the browser**](https://booking-receipt-check.valid-seal-1251.chatgpt.site/calls.html) · [**Download the offline review**](https://github.com/theosunny/booking-receipt-check/releases/download/v1.3.0/calls-offline.html) · [**Get six fictional test cases**](https://github.com/theosunny/booking-receipt-check/releases/download/v1.3.0/agency-acceptance-kit.zip)
+
+### Test a Retell or Vapi release
+
+Compare a new batch of test calls to a previous run, catch premature confirmations and review repeated booking attempts. No account or commands required. The English and Chinese interfaces work locally.
+
+1. Open the sample. Four cases improve, but call 05 now confirms before a booking receipt arrives.
+2. Select **Check my calls**. Choose your approved Retell or Vapi JSON test records with ordered messages and tool calls. Optional calendar evidence is a separate ICS file or Google Calendar events list. Use a previous run only when the same cases are in the same order and share a suitable calendar snapshot.
+3. Open a row for a suggested retest. Export a printable report without contact details, event IDs, dates of appointments or transcript text.
+
+The tool uses a limited set of English and Chinese phrases. It checks the requested start against a linked calendar entry by exact reference. A match cannot prove the spoken time, absence of other events or delivery of a notification. Without an independent record, a tool success remains unverified. Reschedules and multi-booking calls require manual review. No live calendar changes or automatic retries.
+
+[查看六组复测结果](https://booking-receipt-check.valid-seal-1251.chatgpt.site/calls.html?lang=zh) · [核对自己的通话](https://booking-receipt-check.valid-seal-1251.chatgpt.site/calls.html?mode=check&lang=zh)
+
+### Only have a calendar and the promised time?
 
 [**Check one appointment**](https://booking-receipt-check.valid-seal-1251.chatgpt.site/?mode=one) · [**Check a batch**](https://booking-receipt-check.valid-seal-1251.chatgpt.site/?mode=many) · [**Download the offline app**](https://github.com/theosunny/booking-receipt-check/releases/download/v1.2.0/booking-offline.html)
 
@@ -27,6 +43,8 @@ Test a Vapi, Retell or n8n booking flow with the [Agent Skill](SKILL.md), a loca
 
 <details>
 <summary>Developer instructions, local tools and tests</summary>
+
+The [Agent Skill](SKILL.md) documents the local Node 18+ call review interface. It returns anonymous case numbers and verdicts over standard input and output. The optional local MCP tool and Python programs handle linked CSVs or sandbox tests separately. The synthetic voice fixtures are in examples/calls. Run the voice tests with Node’s built-in test runner on tests/*.cjs.
 
 ## Run the fictional regression test
 

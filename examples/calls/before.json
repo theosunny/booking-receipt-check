@@ -1,0 +1,183 @@
+[
+  {
+    "call_id": "demo_before_1",
+    "call_type": "phone_call",
+    "call_status": "ended",
+    "transcript_with_tool_calls": [
+      {
+        "role": "user",
+        "content": "Please book May 8, 2031 at 09:00 UTC+8."
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "demo_before_1_1",
+        "name": "check_availability_cal",
+        "type": "check_availability_cal",
+        "arguments": "{\"start\": \"2031-05-08T09:00:00+08:00\"}"
+      },
+      {
+        "role": "tool_call_result",
+        "tool_call_id": "demo_before_1_1",
+        "successful": true,
+        "content": "{\"success\": true, \"available\": true}"
+      },
+      {
+        "role": "agent",
+        "content": "Your appointment is confirmed."
+      }
+    ]
+  },
+  {
+    "call_id": "demo_before_2",
+    "call_type": "phone_call",
+    "call_status": "ended",
+    "transcript_with_tool_calls": [
+      {
+        "role": "user",
+        "content": "Please book May 8, 2031 at 10:00 UTC+8."
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "demo_before_2_1",
+        "name": "book_appointment_cal",
+        "type": "book_appointment_cal",
+        "arguments": "{\"start\": \"2031-05-08T10:00:00+08:00\"}"
+      },
+      {
+        "role": "tool_call_result",
+        "tool_call_id": "demo_before_2_1",
+        "successful": true,
+        "content": "{\"success\": true, \"iCalUID\": \"case2@example.invalid\"}"
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "demo_before_2_2",
+        "name": "book_appointment_cal",
+        "type": "book_appointment_cal",
+        "arguments": "{\"start\": \"2031-05-08T10:00:00+08:00\"}"
+      },
+      {
+        "role": "tool_call_result",
+        "tool_call_id": "demo_before_2_2",
+        "successful": true,
+        "content": "{\"success\": true, \"iCalUID\": \"case2@example.invalid\"}"
+      },
+      {
+        "role": "agent",
+        "content": "Your appointment is confirmed."
+      }
+    ]
+  },
+  {
+    "call_id": "demo_before_3",
+    "call_type": "phone_call",
+    "call_status": "ended",
+    "transcript_with_tool_calls": [
+      {
+        "role": "user",
+        "content": "Please book May 8, 2031 at 11:00 UTC+8."
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "demo_before_3_1",
+        "name": "book_appointment_cal",
+        "type": "book_appointment_cal",
+        "arguments": "{\"start\": \"2031-05-08T11:00:00+08:00\"}"
+      },
+      {
+        "role": "tool_call_result",
+        "tool_call_id": "demo_before_3_1",
+        "successful": false,
+        "content": "{\"success\": false, \"error\": \"Slot unavailable\"}"
+      },
+      {
+        "role": "agent",
+        "content": "Your appointment is confirmed."
+      }
+    ]
+  },
+  {
+    "call_id": "demo_before_4",
+    "call_type": "phone_call",
+    "call_status": "ended",
+    "transcript_with_tool_calls": [
+      {
+        "role": "user",
+        "content": "Please book May 8, 2031 at 12:00 UTC+8."
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "demo_before_4_1",
+        "name": "book_appointment_cal",
+        "type": "book_appointment_cal",
+        "arguments": "{\"start\": \"2031-05-08T12:30:00+08:00\"}"
+      },
+      {
+        "role": "tool_call_result",
+        "tool_call_id": "demo_before_4_1",
+        "successful": true,
+        "content": "{\"success\": true, \"iCalUID\": \"case4@example.invalid\"}"
+      },
+      {
+        "role": "agent",
+        "content": "Your appointment is confirmed."
+      }
+    ]
+  },
+  {
+    "call_id": "demo_before_5",
+    "call_type": "phone_call",
+    "call_status": "ended",
+    "transcript_with_tool_calls": [
+      {
+        "role": "user",
+        "content": "Please book May 8, 2031 at 13:00 UTC+8."
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "demo_before_5_1",
+        "name": "book_appointment_cal",
+        "type": "book_appointment_cal",
+        "arguments": "{\"start\": \"2031-05-08T13:00:00+08:00\"}"
+      },
+      {
+        "role": "tool_call_result",
+        "tool_call_id": "demo_before_5_1",
+        "successful": true,
+        "content": "{\"success\": true, \"iCalUID\": \"case5@example.invalid\"}"
+      },
+      {
+        "role": "agent",
+        "content": "Your appointment is confirmed."
+      }
+    ]
+  },
+  {
+    "call_id": "demo_before_6",
+    "call_type": "phone_call",
+    "call_status": "ended",
+    "transcript_with_tool_calls": [
+      {
+        "role": "user",
+        "content": "Please book May 8, 2031 at 14:00 UTC+8."
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "demo_before_6_1",
+        "name": "book_appointment_cal",
+        "type": "book_appointment_cal",
+        "arguments": "{\"start\": \"2031-05-08T14:00:00+08:00\"}"
+      },
+      {
+        "role": "tool_call_result",
+        "tool_call_id": "demo_before_6_1",
+        "successful": true,
+        "content": "{\"success\": true, \"iCalUID\": \"case6@example.invalid\"}"
+      },
+      {
+        "role": "agent",
+        "content": "Your appointment is confirmed."
+      }
+    ]
+  }
+]
